@@ -689,16 +689,30 @@ section, main {
     .birthday-title .highlight {
         font-size: 3.2rem;
     }
+
+    /* Countdown Timer (make it look nicely aligned on mobile) */
     .timer-grid {
-        gap: 10px;
+        /* switch from 1 row of 4 -> 2 rows of 2 for stable alignment */
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px 10px;
+        margin-bottom: 30px;
     }
     .timer-box {
-        padding: 12px 6px;
+        padding: 14px 8px;
+        /* ensure perfect centering of number + label */
+        display: grid;
+        place-items: center;
+        text-align: center;
     }
     .timer-box span {
-        font-size: 1.6rem;
+        font-size: 1.75rem;
+        line-height: 1.05;
+        letter-spacing: 0.5px;
     }
-    
+    .timer-box label {
+        margin-top: 4px;
+    }
+
     .envelope-wrapper {
         height: 340px;
     }
