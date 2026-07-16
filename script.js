@@ -212,6 +212,37 @@ document.addEventListener("keydown", (e) => {
     }
 });
 
+
+// MOBILE-FRIENDLY SPARKLE TRAIL
+const sparkleLayer = document.getElementById("cursor-sparkles");
+let lastSparkleTime = 0;
+
+function createMoveSparkle(x, y, isTouch = false) {
+    const now = Date.now();
+    if (now - lastSparkleTime < (isTouch ? 45 : 28)) return;
+    lastSparkleTime = now;
+
+    const sparkle = document.createElement("span");
+    sparkle.className = "move-sparkle";
+    sparkle.textContent = Math.random() > 0.35 ? "✦" : "✧";
+    sparkle.style.left = `${x + (Math.random() - 0.5) * 22}px`;
+    sparkle.style.top = `${y + (Math.random() - 0.5) * 22}px`;
+    sparkle.style.setProperty("--sparkle-size", `${Math.random() * 12 + 10}px`);
+    sparkle.style.setProperty("--sparkle-color", Math.random() > 0.5 ? "#ffd66b" : "#f5a0d0");
+    sparkleLayer.appendChild(sparkle);
+    sparkle.addEventListener("animationend", () => sparkle.remove());
+}
+
+document.addEventListener("pointermove", (event) => {
+    createMoveSparkle(event.clientX, event.clientY, event.pointerType === "touch");
+}, { passive: true });
+
+document.addEventListener("pointerdown", (event) => {
+    for (let index = 0; index < 4; index++) {
+        window.setTimeout(() => createMoveSparkle(event.clientX, event.clientY, true), index * 35);
+    }
+}, { passive: true });
+
 // CANVAS PARTICLE SYSTEM
 const canvas = document.getElementById("particle-canvas");
 const ctx = canvas.getContext("2d");

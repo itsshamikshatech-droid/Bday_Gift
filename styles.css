@@ -792,3 +792,27 @@ section, main {
 .password-orb { position: absolute; width: 300px; aspect-ratio: 1; border-radius: 50%; filter: blur(12px); opacity: .23; animation: orbFloat 8s ease-in-out infinite alternate; }.orb-one { top: -100px; left: -100px; background: var(--primary-glow); }.orb-two { right: -120px; bottom: -120px; background: var(--secondary-glow); animation-delay: -3s; }
 @keyframes passwordEnter { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: none; } } @keyframes passwordShake { 25% { transform: translateX(-7px); } 50% { transform: translateX(7px); } 75% { transform: translateX(-4px); } } @keyframes sparklePulse { from { opacity: .35; transform: scale(.8) rotate(0); } to { opacity: 1; transform: scale(1.15) rotate(25deg); } } @keyframes orbFloat { to { transform: translate(45px, 35px) scale(1.1); } }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+/* SPARKLE TRAIL FOR MOUSE AND TOUCH MOVEMENT */
+#cursor-sparkles {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.move-sparkle {
+    position: fixed;
+    transform: translate(-50%, -50%);
+    color: var(--sparkle-color);
+    font-size: var(--sparkle-size);
+    line-height: 1;
+    text-shadow: 0 0 7px currentColor, 0 0 15px currentColor;
+    animation: moveSparkle 700ms ease-out forwards;
+}
+
+@keyframes moveSparkle {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(.25) rotate(0deg); }
+    25% { opacity: 1; }
+    100% { opacity: 0; transform: translate(-50%, calc(-50% - 32px)) scale(1.35) rotate(70deg); }
+}
