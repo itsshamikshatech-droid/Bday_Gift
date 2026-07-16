@@ -58,14 +58,68 @@ passwordInput.addEventListener("input", () => {
     passwordMessage.textContent = "";
     passwordInput.classList.remove("password-error");
 });
+// --- COUNTDOWN (set to: 17 July, 2026) ---
+const BIRTH_DATE = new Date("2026-07-17T00:00:00");
+
+const timerDays = document.getElementById("timer-days");
+const timerHours = document.getElementById("timer-hours");
+const timerMinutes = document.getElementById("timer-minutes");
+const timerSeconds = document.getElementById("timer-seconds");
+
+function pad2(n) {
+    return String(n).padStart(2, "0");
+}
+
+const revealBtn = document.getElementById("reveal-btn");
+
+function setRevealEnabled(enabled) {
+    if (enabled) {
+        revealBtn.classList.remove("locked");
+        revealBtn.disabled = false;
+    } else {
+        revealBtn.classList.add("locked");
+        revealBtn.disabled = true;
+    }
+}
+
+function updateCountdown() {
+    const now = new Date();
+    let diff = BIRTH_DATE.getTime() - now.getTime();
+
+    if (diff <= 0) {
+        diff = 0;
+        timerDays.textContent = "00";
+        timerHours.textContent = "00";
+        timerMinutes.textContent = "00";
+        timerSeconds.textContent = "00";
+        setRevealEnabled(true);
+        return;
+    }
+
+    setRevealEnabled(false);
+
+    const totalSeconds = Math.floor(diff / 1000);
+    const days = Math.floor(totalSeconds / (60 * 60 * 24));
+    const hours = Math.floor((totalSeconds % (60 * 60 * 24)) / (60 * 60));
+    const minutes = Math.floor((totalSeconds % (60 * 60)) / 60);
+    const seconds = totalSeconds % 60;
+
+    timerDays.textContent = String(days).padStart(2, "0");
+    timerHours.textContent = pad2(hours);
+    timerMinutes.textContent = pad2(minutes);
+    timerSeconds.textContent = pad2(seconds);
+}
+
+setRevealEnabled(false);
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
 // Click surprise button
 document.getElementById("reveal-btn").addEventListener("click", function() {
-
-    
     // Unlock and transition
     document.getElementById("countdown-screen").classList.add("hidden");
     document.getElementById("main-content").classList.remove("hidden");
-    
+
     // Auto-start music if possible
     playMusic();
 });

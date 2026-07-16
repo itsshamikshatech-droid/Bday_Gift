@@ -37,7 +37,28 @@
     <section id="countdown-screen" class="hidden">
         <div class="glass-card countdown-container">
             <h1 class="birthday-title animate-text">HAPPY BIRTHDAY<br><span class="highlight">GIYAAA</span></h1>
-            <p class="subtitle">The countdown to your surprise has begun...</p>
+            <p class="subtitle">Countdown to your birthday surprise has begun...</p>
+
+            <!-- Countdown Grid -->
+            <div class="timer-grid" aria-label="Countdown timer">
+                <div class="timer-box">
+                    <span id="timer-days">00</span>
+                    <label>Days</label>
+                </div>
+                <div class="timer-box">
+                    <span id="timer-hours">00</span>
+                    <label>Hours</label>
+                </div>
+                <div class="timer-box">
+                    <span id="timer-minutes">00</span>
+                    <label>Minutes</label>
+                </div>
+                <div class="timer-box">
+                    <span id="timer-seconds">00</span>
+                    <label>Seconds</label>
+                </div>
+            </div>
+
             <button id="reveal-btn" class="reveal-btn">
                 <span class="btn-icon">🎁</span> Open My Surprise
             </button>
